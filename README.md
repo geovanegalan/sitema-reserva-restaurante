@@ -46,7 +46,55 @@ O desenvolvimento seguirá Gitflow, com Pull Requests e proteção das branches 
 
 ## Como executar
 
-As instruções de instalação, execução com Docker e testes serão adicionadas junto com a implementação da API.
+A base da API utiliza **Node.js 24** e npm. PostgreSQL, Prisma e Docker serão adicionados nas próximas etapas.
+
+Instale as dependências a partir do lockfile:
+
+```bash
+npm ci
+```
+
+Para personalizar o ambiente, copie `.env.example` para `.env`. Os valores padrão são:
+
+| Variável | Padrão |
+| --- | --- |
+| `NODE_ENV` | `development` |
+| `HOST` | `127.0.0.1` |
+| `PORT` | `3333` |
+| `LOG_LEVEL` | `info` |
+
+Inicie em desenvolvimento, com reinício automático:
+
+```bash
+npm run dev
+```
+
+O endpoint `GET http://127.0.0.1:3333/health` retorna:
+
+```json
+{ "status": "ok" }
+```
+
+Esse endpoint informa que a API está respondendo. As funcionalidades do PRD ainda aguardam implementação.
+
+### Verificações
+
+```bash
+npm run check
+```
+
+O comando executa verificação de tipos, lint, testes com Jest e build. Também é possível executar `npm run typecheck`, `npm run lint`, `npm test` e `npm run build` separadamente. Para acompanhar os testes durante o desenvolvimento, utilize `npm run test:watch`.
+
+Os testes HTTP usam `app.inject()` do Fastify, sem abrir uma porta de rede. O Jest é executado em ESM com a opção `--experimental-vm-modules` do Node.
+
+### Executar o build
+
+```bash
+npm run build
+npm start
+```
+
+O build gera os arquivos em `dist/`. Arquivos `.env`, dependências e saídas de build não são versionados.
 
 ## Licença
 
