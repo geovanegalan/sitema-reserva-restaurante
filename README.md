@@ -33,7 +33,7 @@ Veja os detalhes em [Arquitetura](docs/architecture.md).
 ## Documentação
 
 - [Arquitetura](docs/architecture.md)
-- [Histórias de usuário e regras de negócio](docs/user-stories.md)
+- [PRD — Requisitos do produto](docs/PRD.md)
 
 ## Fluxo de desenvolvimento
 

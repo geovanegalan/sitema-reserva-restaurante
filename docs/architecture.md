@@ -15,7 +15,7 @@ Os módulos iniciais serão:
 | `tables` | Gestão de mesas |
 | `reservations` | Gestão de reservas |
 
-As regras de cada módulo serão detalhadas no documento de [histórias de usuário](user-stories.md).
+As histórias e regras de cada módulo estão no [PRD](PRD.md).
 
 ## Camadas
 
